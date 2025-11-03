@@ -22,7 +22,7 @@ class EmployeeServiceTest {
     void createEmployeeTest() {
         when(utilityService.autoGenerateEmployeeCode(1)).thenReturn("NV_1");
 
-        EmployeeDTO employeeDTO = employeeService.createEmployee("Lê Quốc Việt", 1);
+        EmployeeDTO employeeDTO = employeeService.createEmployee(1, "Lê Quốc Việt");
 
         assert employeeDTO.getEmployeeCode().equals("NV_1");
         assert employeeDTO.getName().equals("Lê Quốc Việt");

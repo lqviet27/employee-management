@@ -1,0 +1,29 @@
+package bt.employeemanagement.controllers;
+
+import bt.employeemanagement.dtos.EmployeeDTO;
+import bt.employeemanagement.dtos.EmployeeRequest;
+import bt.employeemanagement.services.EmployeeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/employees")
+public class EmployeeController {
+    @Autowired
+    private EmployeeService employeeService;
+
+    @GetMapping("/all")
+    public ResponseEntity<List<EmployeeDTO>> getAllEmployees() {
+        List<EmployeeDTO> employees = employeeService.getAllEmployees();
+        return ResponseEntity.ok().body(employees);
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<EmployeeDTO> createEmployee(@RequestBody EmployeeRequest request) {
+        EmployeeDTO employeeDTO = employeeService.createEmployee(request.getId(), request.getName());
+        return ResponseEntity.ok().body(employeeDTO);
+    }
+}
