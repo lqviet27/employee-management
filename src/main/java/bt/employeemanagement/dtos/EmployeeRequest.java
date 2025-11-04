@@ -2,14 +2,16 @@ package bt.employeemanagement.dtos;
 
 public class EmployeeRequest {
     private String name;
-    private int id;
+    private String email;
+    private Integer departmentId;
 
     public EmployeeRequest() {
     }
 
-    public EmployeeRequest(int id, String name) {
-        this.id = id;
+    public EmployeeRequest(String name, String email, Integer departmentId) {
         this.name = name;
+        this.email = email;
+        this.departmentId = departmentId;
     }
 
     public String getName() {
@@ -20,11 +22,19 @@ public class EmployeeRequest {
         this.name = name;
     }
 
-    public int getId() {
-        return id;
+    public String getEmail() {
+        return email;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public Integer getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Integer departmentId) {
+        this.departmentId = departmentId;
     }
 }

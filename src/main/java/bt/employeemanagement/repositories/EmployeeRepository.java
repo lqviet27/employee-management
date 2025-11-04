@@ -1,0 +1,14 @@
+package bt.employeemanagement.repositories;
+
+import bt.employeemanagement.models.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
+    @Query("SELECT e FROM Employee e LEFT JOIN FETCH e.department WHERE e.name LIKE %?1% OR e.department.name = ?2")
+    public List<Employee> findByNameOrDepartmentName(String name, String departmentName);
+}

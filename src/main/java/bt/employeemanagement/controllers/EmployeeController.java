@@ -21,9 +21,17 @@ public class EmployeeController {
         return ResponseEntity.ok().body(employees);
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<EmployeeDTO>> findByNameOrDepartment(
+            @RequestParam("name") String name,
+            @RequestParam("departmentName") String departmentName) {
+        List<EmployeeDTO> employees = employeeService.findByNameOrDepartment(name, departmentName);
+        return ResponseEntity.ok().body(employees);
+    }
+
     @PostMapping("/create")
     public ResponseEntity<EmployeeDTO> createEmployee(@RequestBody EmployeeRequest request) {
-        EmployeeDTO employeeDTO = employeeService.createEmployee(request.getId(), request.getName());
+        EmployeeDTO employeeDTO = employeeService.createEmployee(request.getName(), request.getEmail(), request.getDepartmentId());
         return ResponseEntity.ok().body(employeeDTO);
     }
 }
