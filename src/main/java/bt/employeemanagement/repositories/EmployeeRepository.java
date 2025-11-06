@@ -12,5 +12,7 @@ import java.util.Optional;
 public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
     @Query("SELECT e FROM Employee e LEFT JOIN FETCH e.department WHERE e.name LIKE %?1% OR e.department.name = ?2")
     public List<Employee> findByNameOrDepartmentName(String name, String departmentName);
+    @Query("SELECT e FROM Employee e LEFT JOIN FETCH e.department WHERE e.name LIKE %?1% AND e.department.name = ?2")
+    public List<Employee> findByNameAndDepartmentName(String name, String departmentName);
     public Employee findByEmail(String email);
 }

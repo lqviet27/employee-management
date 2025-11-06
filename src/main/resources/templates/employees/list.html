@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees</title>
+</head>
+<body>
+    <h1>Employee</h1>
+    <a th:href="@{/api/employees/add}">Add new employee</a>
+    <table>
+        <thead>
+            <tr>
+                <th>MNV</th>
+                <th>Tên</th>
+                <th>Email</th>
+                <th>Bộ phận</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="employee : ${employees}">
+                <td th:text="${employee.employeeCode}"></td>
+                <td th:text="${employee.name}"></td>
+                <td th:text="${employee.email}">
+                <td th:text="${employee.departmentName}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

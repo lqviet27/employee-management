@@ -57,10 +57,24 @@ public class EmployeeService {
     }
 
     public List<EmployeeDTO> findByNameOrDepartment(String name, String departmentName) {
-        List<Employee> employees = employeeRepository.findByNameOrDepartmentName(name, departmentName);
+        List<Employee> employees = new ArrayList<>();
+        if ((name == null || name.isBlank()) && (departmentName == null || departmentName.isBlank())) {
+            throw new IllegalArgumentException("Cần cung cấp ít nhất tên nhân viên hoặc tên bộ phận để tìm kiếm.");
+        }
+        if ((name != null || !name.isBlank()) && (departmentName == null || departmentName.isBlank())) {
+            employees = employeeRepository.findByNameOrDepartmentName(name, null);
+        }
+        else if ((name == null || name.isBlank()) && (departmentName != null || !departmentName.isBlank())) {
+            employees = employeeRepository.findByNameOrDepartmentName(null, departmentName);
+        }
+        else{
+            employees = employeeRepository.findByNameAndDepartmentName(name, departmentName);
+        }
+
         if (employees.isEmpty()){
             throw new ResourceNotFoundException("Nhân viên với tên '" + name + "' hoặc tên bộ phận '" + departmentName + "' không tồn tại.");
         }
+
         List<EmployeeDTO> employeeDTOs = new ArrayList<>();
         for (Employee employee : employees) {
             EmployeeDTO employeeDTO = modelMapper.map(employee, EmployeeDTO.class);

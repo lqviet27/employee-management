@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee</title>
+</head>
+<body>
+    <h1>Search Employee</h1>
+
+    <form th:action="@{/api/employees/search}" method="get">
+        <input type="text" name="name" placeholder="Name contains" th:value="${name}">
+        <input type="text" name="departmentName" placeholder="Department name" th:value="${departmentName}">
+        <button type="submit">Search</button>
+    </form>
+
+    <table border="1" th:if="${results}">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${results}">
+            <td th:text="${e.email}"></td>
+            <td th:text="${e.name}"></td>
+            <td th:text="${e.departmentName}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/api/employees/all}">Back to list</a>
+</body>
+</html>
