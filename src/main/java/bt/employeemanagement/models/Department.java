@@ -1,6 +1,7 @@
 package bt.employeemanagement.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
 
@@ -12,6 +13,7 @@ public class Department {
     private Integer id;
 
     @Column(name = "name")
+    @NotNull
     private String name;
 
     public Department() {

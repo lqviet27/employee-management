@@ -1,17 +1,17 @@
 package bt.employeemanagement.services;
 
 import bt.employeemanagement.dtos.EmployeeDTO;
+import bt.employeemanagement.exceptions.ResourceAlreadyExistsException;
+import bt.employeemanagement.exceptions.ResourceNotFoundException;
 import bt.employeemanagement.models.Department;
 import bt.employeemanagement.models.Employee;
 import bt.employeemanagement.repositories.EmployeeRepository;
 import bt.employeemanagement.utils.UtilityService;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class EmployeeService {
@@ -34,6 +34,10 @@ public class EmployeeService {
     }
 
     public EmployeeDTO createEmployee(String name, String email, Integer departmentId) {
+        Employee exitingEmployee = employeeRepository.findByEmail(email);
+        if (exitingEmployee != null) {
+            throw new ResourceAlreadyExistsException(exitingEmployee.getClass().toString(), "email", email);
+        }
         Department department = deparmentService.getDepartmentById(departmentId);
         Employee employee = employeeRepository.save(new Employee(name, email));
         employee.setDepartment(department);
@@ -54,6 +58,9 @@ public class EmployeeService {
 
     public List<EmployeeDTO> findByNameOrDepartment(String name, String departmentName) {
         List<Employee> employees = employeeRepository.findByNameOrDepartmentName(name, departmentName);
+        if (employees.isEmpty()){
+            throw new ResourceNotFoundException("Nhân viên với tên '" + name + "' hoặc tên bộ phận '" + departmentName + "' không tồn tại.");
+        }
         List<EmployeeDTO> employeeDTOs = new ArrayList<>();
         for (Employee employee : employees) {
             EmployeeDTO employeeDTO = modelMapper.map(employee, EmployeeDTO.class);

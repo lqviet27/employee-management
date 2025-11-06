@@ -3,6 +3,7 @@ package bt.employeemanagement.controllers;
 import bt.employeemanagement.dtos.EmployeeDTO;
 import bt.employeemanagement.dtos.EmployeeRequest;
 import bt.employeemanagement.services.EmployeeService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +31,7 @@ public class EmployeeController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<EmployeeDTO> createEmployee(@RequestBody EmployeeRequest request) {
+    public ResponseEntity<EmployeeDTO> createEmployee(@Valid @RequestBody EmployeeRequest request) {
         EmployeeDTO employeeDTO = employeeService.createEmployee(request.getName(), request.getEmail(), request.getDepartmentId());
         return ResponseEntity.ok().body(employeeDTO);
     }

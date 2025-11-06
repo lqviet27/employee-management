@@ -1,7 +1,13 @@
 package bt.employeemanagement.dtos;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+
 public class EmployeeRequest {
+    @NotNull(message = "Tên không được để trống")
     private String name;
+    @Email(message = "Email không đúng định dạng")
+    @NotNull(message = "Email không được để trống")
     private String email;
     private Integer departmentId;
 
