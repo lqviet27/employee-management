@@ -14,6 +14,7 @@
                 <th>Tên</th>
                 <th>Email</th>
                 <th>Bộ phận</th>
+                <th>Hành động</th>
             </tr>
         </thead>
         <tbody>
@@ -21,7 +22,12 @@
                 <td th:text="${employee.employeeCode}"></td>
                 <td th:text="${employee.name}"></td>
                 <td th:text="${employee.email}">
-                <td th:text="${employee.departmentName}"></td>
+                <td th:text="${employee.department.name}"></td>
+                <td>
+                    <form th:action="@{/api/employees/delete/{id}(id=${employee.id})}" method="post">
+                        <button type="submit" onclick="return confirm('Bạn có chắc muốn xóa?')"></button>
+                    </form>
+                </td>
             </tr>
         </tbody>
     </table>

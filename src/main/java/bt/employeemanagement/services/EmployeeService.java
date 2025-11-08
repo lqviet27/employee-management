@@ -46,14 +46,9 @@ public class EmployeeService {
         return modelMapper.map(employee, EmployeeDTO.class);
     }
 
-    public List<EmployeeDTO> getAllEmployees() {
+    public List<Employee> getAllEmployees() {
         List<Employee> employees = employeeRepository.findAll();
-        List<EmployeeDTO> employeeDTOs = new ArrayList<>();
-        for (Employee employee : employees) {
-            EmployeeDTO employeeDTO = modelMapper.map(employee, EmployeeDTO.class);
-            employeeDTOs.add(employeeDTO);
-        }
-        return employeeDTOs;
+        return employees;
     }
 
     public List<EmployeeDTO> findByNameOrDepartment(String name, String departmentName) {
@@ -81,5 +76,11 @@ public class EmployeeService {
             employeeDTOs.add(employeeDTO);
         }
         return employeeDTOs;
+    }
+
+    public void deleteEmployeeById(Integer id) {
+        Employee existingEmployee = employeeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy nhân viên với id: " + id));
+        employeeRepository.delete(existingEmployee);
     }
 }

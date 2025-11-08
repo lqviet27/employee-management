@@ -6,6 +6,8 @@ import bt.employeemanagement.models.Employee;
 import bt.employeemanagement.services.DeparmentService;
 import bt.employeemanagement.services.EmployeeService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -17,6 +19,7 @@ import java.util.List;
 @Controller
 @RequestMapping("/api/employees")
 public class EmployeeController {
+    private static final Logger logger = LoggerFactory.getLogger(EmployeeController.class);
     @Autowired
     private EmployeeService employeeService;
     @Autowired
@@ -57,13 +60,34 @@ public class EmployeeController {
 
     @PostMapping("/add")
     public String doAdd(@Valid @ModelAttribute("employee") EmployeeRequest employeeRequest, Model model) {
-        employeeService.createEmployee(
+        logger.info("Đang thêm nhân viên: name={}, email={}, departmentId={}",
                 employeeRequest.getName(),
                 employeeRequest.getEmail(),
-                employeeRequest.getDepartmentId()
-        );
+                employeeRequest.getDepartmentId());
+        try {
+            employeeService.createEmployee(
+                    employeeRequest.getName(),
+                    employeeRequest.getEmail(),
+                    employeeRequest.getDepartmentId()
+            );
+            logger.info("Thêm thành công");
+        } catch (Exception e) {
+            logger.error("Lỗi khi thêm nhân viên:", employeeRequest.getName(), e);
+        }
+
         return "redirect:/api/employees/all";
     }
 
+    @PostMapping("/delete/{id}")
+    public String doDelete(@PathVariable Integer id) {
+        logger.info("Đang xóa nhân viên với id={}", id);
+        try {
+            employeeService.deleteEmployeeById(id);
+            logger.info("Xóa thành công");
+        } catch (Exception e) {
+            logger.error("Lỗi khi xóa nhân viên với id={}", id, e);
+        }
+        return "redirect:/api/employees/all";
+    }
 
 }
