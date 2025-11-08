@@ -7,3 +7,13 @@ spring:
     hibernate:
       ddl-auto: validate
     show-sql: false
+  cache:
+    type: simple
+    cache-names:
+      - employeeCountCache
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,caches

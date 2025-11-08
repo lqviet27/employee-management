@@ -83,4 +83,8 @@ public class EmployeeService {
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy nhân viên với id: " + id));
         employeeRepository.delete(existingEmployee);
     }
+
+    public long getEmployeeCount() {
+        return employeeRepository.count();
+    }
 }
