@@ -11,9 +11,19 @@ spring:
     type: simple
     cache-names:
       - employeeCountCache
+  security:
+    user:
+      name: admin
+      password: 123qwe!@#
 
 management:
   endpoints:
     web:
       exposure:
         include: health,metrics,caches
+
+
+security:
+  jwt:
+    secret: "086d7f78df4958e972ec2b70f678b6a377e0d03d062a01a66880595f4cab91e6"
+    expiration: 36000000
