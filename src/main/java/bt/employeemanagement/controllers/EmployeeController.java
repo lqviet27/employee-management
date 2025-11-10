@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/api/employees")
+@RequestMapping("/employees")
 public class EmployeeController {
     private static final Logger logger = LoggerFactory.getLogger(EmployeeController.class);
     @Autowired
@@ -77,7 +77,7 @@ public class EmployeeController {
             logger.error("Lỗi khi thêm nhân viên:", employeeRequest.getName(), e);
         }
 
-        return "redirect:/api/employees/all";
+        return "redirect:/employees/all";
     }
 
     @PreAuthorize("hasRole('ADMIN')")
@@ -90,7 +90,7 @@ public class EmployeeController {
         } catch (Exception e) {
             logger.error("Lỗi khi xóa nhân viên với id={}", id, e);
         }
-        return "redirect:/api/employees/all";
+        return "redirect:/employees/all";
     }
 
 }

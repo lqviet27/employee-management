@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Thống kê nhân viên</h1>
+
+    <h3>Tổng số nhân viên: <span th:text="${totalEmployees}">0</span></h3>
+
+    <h3>Theo phòng ban</h3>
+    <table border="1">
+        <thead><tr><th>Phòng ban</th><th>Số lượng</th></tr></thead>
+        <tbody>
+        <tr th:each="row : ${employeesByDepartment}">
+            <td th:text="${row.departmentName}">Dept</td>
+            <td th:text="${row.total}">0</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <canvas id="deptChart"></canvas>
+    <script th:inline="javascript">
+        /* Lấy dữ liệu từ model 'employeesByDepartment' */
+        const labels = /*[[${employeesByDepartment.![departmentName]}]]*/ [];
+        const data   = /*[[${employeesByDepartment.![total]}]]*/ [];
+
+        new Chart(document.getElementById('deptChart'), {
+            type: 'bar',
+            data: { labels: labels, datasets: [{ label: 'Số nhân viên', data: data }] },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+    </script>
+
+</body>
+</html>

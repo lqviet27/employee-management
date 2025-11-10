@@ -6,7 +6,7 @@
 </head>
 <body>
     <h1>Add employee</h1>
-    <form th:action="@{/api/employees/add}" th:object="${employee}" method="post">
+    <form th:action="@{/employees/add}" th:object="${employee}" method="post">
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
         <div>
             <label>Name</label>
@@ -30,6 +30,6 @@
         </div>
         <button type="submit">Save</button>
     </form>
-    <a th:href="@{/api/employees/all}">Back to list</a>
+    <a th:href="@{/employees/all}">Back to list</a>
 </body>
 </html>

@@ -27,9 +27,11 @@ public class SecurityConfig {
 //            .csrf(csrf -> csrf.disable())
 //            .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/sw.js").permitAll()
                     .requestMatchers("/css/**","/js/**","/images/**").permitAll()
                     .requestMatchers("/api/auth/**").permitAll()
                     .requestMatchers(HttpMethod.GET,"/api/employees/**").hasAnyRole("ADMIN", "USER")
+                    .requestMatchers("/reports/**").hasAnyRole("ADMIN", "USER")
                     .anyRequest().authenticated()
             )
 //            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)

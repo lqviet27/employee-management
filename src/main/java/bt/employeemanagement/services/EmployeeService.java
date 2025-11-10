@@ -1,5 +1,6 @@
 package bt.employeemanagement.services;
 
+import bt.employeemanagement.dtos.DeptCountView;
 import bt.employeemanagement.dtos.EmployeeDTO;
 import bt.employeemanagement.exceptions.ResourceAlreadyExistsException;
 import bt.employeemanagement.exceptions.ResourceNotFoundException;
@@ -86,5 +87,9 @@ public class EmployeeService {
 
     public long getEmployeeCount() {
         return employeeRepository.count();
+    }
+
+    public List<DeptCountView> getEmployeeCountByDepartment() {
+        return employeeRepository.countByDepartment();
     }
 }
